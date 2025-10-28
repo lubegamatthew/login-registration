@@ -1,7 +1,20 @@
+-- Drop table if exists (use cautiously in production)
+DROP TABLE IF EXISTS users;
+
+-- Create users table with role support
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    role ENUM('user', 'admin') DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Insert default admin account
+-- Password is 'admin123' (hashed)
+INSERT INTO users (name, email, password, role) VALUES 
+('Admin User', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+
+-- Note: Please change the admin password after first login
+-- To create a new admin, use: UPDATE users SET role = 'admin' WHERE id = YOUR_USER_ID;
